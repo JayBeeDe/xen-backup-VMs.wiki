@@ -1,6 +1,17 @@
 ## What it exactly does
 
-
+1. Establish a session to the target xen hypervisor
+2. If BCK_LOCAL-OR-SMB_HOST set to SMB, establish a smb session to the target samba server and create output directory
+3. Create local output directory for backup. Note that this is a temporary directory when BCK_LOCAL-OR-SMB_HOST is set to SMB
+4. For each target VM to backup:
+	4.1. Check whether target VM exists on hypervisor
+	4.2. Create xen snapshot
+	4.3. Download xen snapshot
+	4.4. If BCK_LOCAL-OR-SMB_HOST set to SMB:
+		4.4.1. Upload snapshot to target samba share
+		4.4.2. Remove snapshot stored locally
+5. Close all connections
+6. If MAIL_ENABLE_REPORT set to True: send an email with all the logs
 
 ## Configuration
 
